@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "counts": {
+    "stereo/left/camera_info": 5,
+    "stereo/left/image": 5,
+    "stereo/right/camera_info": 5,
+    "stereo/right/image": 5,
+    "lidar/scan": 4
+  },
+  "target_ranges_m": {
+    "front": 2.793696880340576,
+    "left": 1.7975308895111084,
+    "rear": 1.7971367835998535
+  },
+  "images": {
+    "left": {
+      "width": 640,
+      "height": 480,
+      "bytes": 921600,
+      "stamp": [
+        0,
+        199000000
+      ]
+    },
+    "right": {
+      "width": 640,
+      "height": 480,
+      "bytes": 921600,
+      "stamp": [
+        0,
+        199000000
+      ]
+    }
+  },
+  "baseline_m": 0.12,
+  "camera_fx": 320.0,
+  "right_projection_tx": -38.4
+}

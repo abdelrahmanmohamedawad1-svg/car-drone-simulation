@@ -1,0 +1,29 @@
+{
+  "mass_kg": 3.8092999999999995,
+  "gravity_m_s2": 9.81,
+  "motor_constant_N_per_rad_s_squared": 6.87724535625272e-06,
+  "moment_constant_m": 0.01741399931183938,
+  "hover_rad_s": 1165.5202863976156,
+  "hover_rpm": 11129.898891243723,
+  "max_rad_s": 1784.8487422472376,
+  "max_rpm": 17044.050000000003,
+  "max_thrust_per_motor_N": 21.9087375976305,
+  "thrust_to_weight": 2.3451096893137198,
+  "battery_voltage_nominal_V": 22.200000000000003,
+  "transform_time_s": 10.0,
+  "tilt_speed_rad_s": 0.15707963267948966,
+  "tilt_torque_Nm": 9.4,
+  "visual_slowdown": 30,
+  "test_guide_travel_m": 2.0,
+  "control_topic": "/car_drone/flight/motor_speed",
+  "rotor_order": [
+    "left_front",
+    "left_rear",
+    "right_front",
+    "right_rear"
+  ],
+  "wheel_radius_m": 0.09,
+  "track_width_m": 0.45,
+  "max_wheel_speed_rad_s": 10.0,
+  "generated_by": "build.py from robot_params.json"
+}

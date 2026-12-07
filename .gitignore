@@ -1,0 +1,15 @@
+# colcon workspace outputs
+/build/
+/install/
+/log/
+src/car_drone_joint_test/log/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini

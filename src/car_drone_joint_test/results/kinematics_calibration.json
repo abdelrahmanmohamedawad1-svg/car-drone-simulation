@@ -1,0 +1,16 @@
+{
+  "track_width_eff_m": 0.7303300896211246,
+  "slip_left": 0.005913352769006064,
+  "slip_right": 0.005913352769006064,
+  "straight_run": {
+    "v_cmd_m_s": 0.3,
+    "duration_s": 8.001000000000005,
+    "distance_m": 2.386106179348554
+  },
+  "spin": {
+    "v_cmd_m_s": 0.2,
+    "heading_change_deg": 251.07744478773407
+  },
+  "note": "From robot.py drive calibrate in Gazebo. Replace with real-robot test values.",
+  "date": "2026-12-07 18:29"
+}

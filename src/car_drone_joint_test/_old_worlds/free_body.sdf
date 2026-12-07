@@ -1,0 +1,615 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="free_body">
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-.5 .2 -1</direction>
+      <diffuse>1 1 1 1</diffuse>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <visual name="ground_visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </visual>
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="car_drone">
+      <self_collide>false</self_collide>
+      <link name="base_link">
+        <inertial>
+          <mass>2.0</mass>
+          <inertia>
+            <ixx>0.006749999999999999</ixx>
+            <iyy>0.018416666666666668</iyy>
+            <izz>0.022466666666666666</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="chassis">
+          <geometry>
+            <mesh>
+              <uri>model://car_drone/meshes/chassis.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.15 .25 .4 1</ambient>
+            <diffuse>.15 .25 .4 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.32 0.18 0.09</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="left_mount">
+          <pose>0 0.15 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.035 0.15 0.025</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="right_mount">
+          <pose>0 -0.15 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.035 0.15 0.025</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="left_pod">
+        <pose>0 0.225 0 -1.5707963267948966 0 0</pose>
+        <inertial>
+          <mass>0.65</mass>
+          <inertia>
+            <ixx>0.0031522833333333332</ixx>
+            <iyy>0.012408283333333332</iyy>
+            <izz>0.015289733333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="tracked_side">
+          <geometry>
+            <mesh>
+              <uri>model://car_drone/meshes/tracked_side.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.18 .18 .2 1</ambient>
+            <diffuse>.18 .18 .2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.476 0.236 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="left_tilt_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>left_pod</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>1.5707963267948966</upper>
+            <effort>15</effort>
+            <velocity>1</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>left_tilt_joint</joint_name>
+        <topic>/car_drone/tilt</topic>
+        <p_gain>12</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>1</d_gain>
+        <cmd_max>15</cmd_max>
+        <cmd_min>-15</cmd_min>
+        <initial_position>0</initial_position>
+      </plugin>
+      <link name="left_front_propeller">
+        <pose relative_to="left_pod">0.13 0 .036 0 0 0</pose>
+        <inertial>
+          <mass>0.025</mass>
+          <inertia>
+            <ixx>5.340833333333334e-05</ixx>
+            <iyy>5.340833333333334e-05</iyy>
+            <izz>0.00010666666666666668</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="propeller">
+          <geometry>
+            <mesh>
+              <uri>model://car_drone/meshes/propeller.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.9 .35 .08 1</ambient>
+            <diffuse>.9 .35 .08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="left_front_propeller_joint" type="revolute">
+        <parent>left_pod</parent>
+        <child>left_front_propeller</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>0.25</effort>
+            <velocity>100</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>left_front_propeller_joint</joint_name>
+        <topic>/car_drone/left_front/spin</topic>
+        <initial_velocity>0</initial_velocity>
+      </plugin>
+      <link name="left_rear_propeller">
+        <pose relative_to="left_pod">-0.13 0 .036 0 0 0</pose>
+        <inertial>
+          <mass>0.025</mass>
+          <inertia>
+            <ixx>5.340833333333334e-05</ixx>
+            <iyy>5.340833333333334e-05</iyy>
+            <izz>0.00010666666666666668</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="propeller">
+          <geometry>
+            <mesh>
+              <uri>model://car_drone/meshes/propeller.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.1 .7 .8 1</ambient>
+            <diffuse>.1 .7 .8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="left_rear_propeller_joint" type="revolute">
+        <parent>left_pod</parent>
+        <child>left_rear_propeller</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>0.25</effort>
+            <velocity>100</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>left_rear_propeller_joint</joint_name>
+        <topic>/car_drone/left_rear/spin</topic>
+        <initial_velocity>0</initial_velocity>
+      </plugin>
+      <link name="right_pod">
+        <pose>0 -0.225 0 1.5707963267948966 0 0</pose>
+        <inertial>
+          <mass>0.65</mass>
+          <inertia>
+            <ixx>0.0031522833333333332</ixx>
+            <iyy>0.012408283333333332</iyy>
+            <izz>0.015289733333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="tracked_side">
+          <geometry>
+            <mesh>
+              <uri>model://car_drone/meshes/tracked_side.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.18 .18 .2 1</ambient>
+            <diffuse>.18 .18 .2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.476 0.236 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="right_tilt_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>right_pod</child>
+        <axis>
+          <xyz>-1 0 0</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>1.5707963267948966</upper>
+            <effort>15</effort>
+            <velocity>1</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>right_tilt_joint</joint_name>
+        <topic>/car_drone/tilt</topic>
+        <p_gain>12</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>1</d_gain>
+        <cmd_max>15</cmd_max>
+        <cmd_min>-15</cmd_min>
+        <initial_position>0</initial_position>
+      </plugin>
+      <link name="right_front_propeller">
+        <pose relative_to="right_pod">0.13 0 .036 0 0 0</pose>
+        <inertial>
+          <mass>0.025</mass>
+          <inertia>
+            <ixx>5.340833333333334e-05</ixx>
+            <iyy>5.340833333333334e-05</iyy>
+            <izz>0.00010666666666666668</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="propeller">
+          <geometry>
+            <mesh>
+              <uri>model://car_drone/meshes/propeller.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.9 .35 .08 1</ambient>
+            <diffuse>.9 .35 .08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="right_front_propeller_joint" type="revolute">
+        <parent>right_pod</parent>
+        <child>right_front_propeller</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>0.25</effort>
+            <velocity>100</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>right_front_propeller_joint</joint_name>
+        <topic>/car_drone/right_front/spin</topic>
+        <initial_velocity>0</initial_velocity>
+      </plugin>
+      <link name="right_rear_propeller">
+        <pose relative_to="right_pod">-0.13 0 .036 0 0 0</pose>
+        <inertial>
+          <mass>0.025</mass>
+          <inertia>
+            <ixx>5.340833333333334e-05</ixx>
+            <iyy>5.340833333333334e-05</iyy>
+            <izz>0.00010666666666666668</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="propeller">
+          <geometry>
+            <mesh>
+              <uri>model://car_drone/meshes/propeller.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.1 .7 .8 1</ambient>
+            <diffuse>.1 .7 .8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="right_rear_propeller_joint" type="revolute">
+        <parent>right_pod</parent>
+        <child>right_rear_propeller</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>0.25</effort>
+            <velocity>100</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>right_rear_propeller_joint</joint_name>
+        <topic>/car_drone/right_rear/spin</topic>
+        <initial_velocity>0</initial_velocity>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/car_drone/joint_states</topic>
+        <joint_name>left_tilt_joint</joint_name>
+        <joint_name>left_front_propeller_joint</joint_name>
+        <joint_name>left_rear_propeller_joint</joint_name>
+        <joint_name>right_tilt_joint</joint_name>
+        <joint_name>right_front_propeller_joint</joint_name>
+        <joint_name>right_rear_propeller_joint</joint_name>
+      </plugin>
+      <pose>0 0 .122 0 0 0</pose>
+      <link name="lidar_link">
+        <pose relative_to="base_link">0 0 .145 0 0 0</pose>
+        <inertial>
+          <mass>0.12</mass>
+          <inertia>
+            <ixx>5.8e-05</ixx>
+            <iyy>5.8e-05</iyy>
+            <izz>9.800000000000001e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="lidar_housing">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.03</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.12 .12 .12 1</ambient>
+            <diffuse>.12 .12 .12 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lidar_window">
+          <pose>0 0 .012 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.036</radius>
+              <length>0.008</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.85 .15 .1 1</ambient>
+            <diffuse>.85 .15 .1 1</diffuse>
+          </material>
+        </visual>
+        <collision name="lidar_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.03</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="lidar_pedestal">
+          <pose>0 0 -.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.07</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.35 .35 .35 1</ambient>
+            <diffuse>.35 .35 .35 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="lidar_2d" type="gpu_lidar">
+          <pose>0 0 .018 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <visualize>true</visualize>
+          <topic>/car_drone/lidar/scan</topic>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>720</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.141592653589793</min_angle>
+                <max_angle>3.141592653589793</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.12</min>
+              <max>12</max>
+              <resolution>0.01</resolution>
+            </range>
+            <noise>
+              <mean>0</mean>
+              <stddev>0.01</stddev>
+              <type>gaussian</type>
+            </noise>
+          </lidar>
+        </sensor>
+      </link>
+      <joint name="lidar_link_mount_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>lidar_link</child>
+      </joint>
+      <link name="stereo_link">
+        <pose relative_to="base_link">.18 0 .035 0 0 0</pose>
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixx>0.0002235416666666667</ixx>
+            <iyy>2.354166666666667e-05</iyy>
+            <izz>0.00022666666666666668</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="stereo_housing">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 0.16 0.035</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.15 .15 .18 1</ambient>
+            <diffuse>.15 .15 .18 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stereo_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 0.16 0.035</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="left_lens">
+          <pose>.022 0.06 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.08 .35 .65 1</ambient>
+            <diffuse>.08 .35 .65 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="left_camera" type="camera">
+          <pose>.026 0.06 0 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>15</update_rate>
+          <topic>/car_drone/stereo/left/image</topic>
+          <camera>
+            <horizontal_fov>1.5707963267948966</horizontal_fov>
+            <camera_info_topic>/car_drone/stereo/left/camera_info</camera_info_topic>
+            <optical_frame_id>left_camera_optical_frame</optical_frame_id>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>20</far>
+            </clip>
+          </camera>
+        </sensor>
+        <visual name="right_lens">
+          <pose>.022 -0.06 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.08 .35 .65 1</ambient>
+            <diffuse>.08 .35 .65 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="right_camera" type="camera">
+          <pose>.026 -0.06 0 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>15</update_rate>
+          <topic>/car_drone/stereo/right/image</topic>
+          <camera>
+            <horizontal_fov>1.5707963267948966</horizontal_fov>
+            <camera_info_topic>/car_drone/stereo/right/camera_info</camera_info_topic>
+            <optical_frame_id>right_camera_optical_frame</optical_frame_id>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>20</far>
+            </clip>
+          </camera>
+        </sensor>
+      </link>
+      <joint name="stereo_link_mount_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>stereo_link</child>
+      </joint>
+      <frame name="left_camera_optical_frame" attached_to="stereo_link">
+        <pose>.026 0.06 0 -1.5707963267948966 0 -1.5707963267948966</pose>
+      </frame>
+      <frame name="right_camera_optical_frame" attached_to="stereo_link">
+        <pose>.026 -0.06 0 -1.5707963267948966 0 -1.5707963267948966</pose>
+      </frame>
+      <plugin filename="libcar-drone-lidar-topic-fix.so" name="car_drone::LidarTopicFix" />
+    </model>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <scene>
+      <ambient>.5 .5 .5 1</ambient>
+      <background>.65 .75 .85 1</background>
+    </scene>
+  </world>
+</sdf>

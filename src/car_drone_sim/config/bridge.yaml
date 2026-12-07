@@ -1,0 +1,93 @@
+# ros_gz_bridge topics for the car-drone simulation (same names on both sides).
+# /clock is added by the launch file (its Gazebo name depends on the world).
+# /car_drone/fc/command and /car_drone/fc/state use gz.msgs.Double_V, which the bridge
+# cannot convert -> handled by scripts/fc_bridge.py (std_msgs/Float64MultiArray).
+# Entries marked "camera: true" are skipped with  cameras:=false  (saves CPU).
+
+# ---------------- inputs (ROS -> Gazebo)
+- ros_topic_name: /car_drone/left_wheel_speed
+  gz_topic_name: /car_drone/left_wheel_speed
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+- ros_topic_name: /car_drone/right_wheel_speed
+  gz_topic_name: /car_drone/right_wheel_speed
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+- ros_topic_name: /car_drone/tilt
+  gz_topic_name: /car_drone/tilt
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+- ros_topic_name: /car_drone/fc/arm
+  gz_topic_name: /car_drone/fc/arm
+  ros_type_name: std_msgs/msg/Bool
+  gz_type_name: gz.msgs.Boolean
+  direction: ROS_TO_GZ
+- ros_topic_name: /car_drone/flight/motor_speed
+  gz_topic_name: /car_drone/flight/motor_speed
+  ros_type_name: actuator_msgs/msg/Actuators
+  gz_type_name: gz.msgs.Actuators
+  direction: ROS_TO_GZ
+
+# ---------------- outputs (Gazebo -> ROS)
+- ros_topic_name: /car_drone/lidar/scan
+  gz_topic_name: /car_drone/lidar/scan
+  ros_type_name: sensor_msgs/msg/LaserScan
+  gz_type_name: gz.msgs.LaserScan
+  direction: GZ_TO_ROS
+- ros_topic_name: /car_drone/fc/imu
+  gz_topic_name: /car_drone/fc/imu
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+- ros_topic_name: /car_drone/fc/air_pressure
+  gz_topic_name: /car_drone/fc/air_pressure
+  ros_type_name: sensor_msgs/msg/FluidPressure
+  gz_type_name: gz.msgs.FluidPressure
+  direction: GZ_TO_ROS
+- ros_topic_name: /car_drone/d435i/imu
+  gz_topic_name: /car_drone/d435i/imu
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+- ros_topic_name: /car_drone/odometry
+  gz_topic_name: /car_drone/odometry
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: gz.msgs.Odometry
+  direction: GZ_TO_ROS
+- ros_topic_name: /car_drone/wheel_states
+  gz_topic_name: /car_drone/wheel_states
+  ros_type_name: sensor_msgs/msg/JointState
+  gz_type_name: gz.msgs.Model
+  direction: GZ_TO_ROS
+- ros_topic_name: /car_drone/joint_states
+  gz_topic_name: /car_drone/joint_states
+  ros_type_name: sensor_msgs/msg/JointState
+  gz_type_name: gz.msgs.Model
+  direction: GZ_TO_ROS
+- ros_topic_name: /car_drone/d435i/image
+  gz_topic_name: /car_drone/d435i/image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  camera: true
+- ros_topic_name: /car_drone/d435i/depth_image
+  gz_topic_name: /car_drone/d435i/depth_image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  camera: true
+- ros_topic_name: /car_drone/d435i/points
+  gz_topic_name: /car_drone/d435i/points
+  ros_type_name: sensor_msgs/msg/PointCloud2
+  gz_type_name: gz.msgs.PointCloudPacked
+  direction: GZ_TO_ROS
+  camera: true
+- ros_topic_name: /car_drone/d435i/camera_info
+  gz_topic_name: /car_drone/d435i/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  camera: true

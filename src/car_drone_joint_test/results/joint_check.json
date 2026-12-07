@@ -1,0 +1,80 @@
+{
+  "initial": {
+    "left_tilt_joint": {
+      "position": -5.233705829832403e-15,
+      "velocity": -8.673617379884035e-19
+    },
+    "left_front_propeller_joint": {
+      "position": 0,
+      "velocity": 0
+    },
+    "left_rear_propeller_joint": {
+      "position": 0,
+      "velocity": 0
+    },
+    "right_tilt_joint": {
+      "position": -5.233705829832403e-15,
+      "velocity": -8.673617379884035e-19
+    },
+    "right_front_propeller_joint": {
+      "position": 0,
+      "velocity": 0
+    },
+    "right_rear_propeller_joint": {
+      "position": 0,
+      "velocity": 0
+    }
+  },
+  "drone_spin": {
+    "left_tilt_joint": {
+      "position": 1.5707963267335643,
+      "velocity": 7.27307162917476e-10
+    },
+    "left_front_propeller_joint": {
+      "position": 32.663415558171835,
+      "velocity": 9.999999999990633
+    },
+    "left_rear_propeller_joint": {
+      "position": -32.663415558171835,
+      "velocity": -9.999999999990633
+    },
+    "right_tilt_joint": {
+      "position": 1.5707963267335643,
+      "velocity": 7.27307162917476e-10
+    },
+    "right_front_propeller_joint": {
+      "position": -32.663415558171835,
+      "velocity": -9.999999999990633
+    },
+    "right_rear_propeller_joint": {
+      "position": 32.663415558171835,
+      "velocity": 9.999999999990633
+    }
+  },
+  "car_stop": {
+    "left_tilt_joint": {
+      "position": -5.2337060737778915e-15,
+      "velocity": 0
+    },
+    "left_front_propeller_joint": {
+      "position": 39.769906425456945,
+      "velocity": 1.1966e-320
+    },
+    "left_rear_propeller_joint": {
+      "position": -39.769906425456945,
+      "velocity": -1.1966e-320
+    },
+    "right_tilt_joint": {
+      "position": -5.2337060737778915e-15,
+      "velocity": 0
+    },
+    "right_front_propeller_joint": {
+      "position": -39.769906425456945,
+      "velocity": -1.1966e-320
+    },
+    "right_rear_propeller_joint": {
+      "position": 39.769906425456945,
+      "velocity": 1.1966e-320
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "_README": [
+    "ALL robot numbers live in this file. Edit a value, then run:  python3 build.py worlds  and restart Gazebo.",
+    "Every value has a 'source'. 'ESTIMATE' means: replace with real data when you have it.",
+    "Units: SI (m, kg, s, rad, N). Axes: +X forward, +Y left, +Z up. Origin = chassis centre.",
+    "Pod and rotor positions are in CAR mode (pods vertical). Drone mode = pods rotated 90 deg about X."
+  ],
+
+  "chassis": {
+    "size_m": [0.32, 0.18, 0.09],
+    "structure_mass_kg": {"value": 0.80, "source": "ESTIMATE (frame + wiring, no electronics)"},
+    "height_above_ground_m": 0.125,
+    "fixed_stand_height_m": 0.5
+  },
+
+  "pods": {
+    "y_offset_m": 0.225,
+    "collision_size_m": [0.44, 0.18, 0.05],
+    "structure_mass_kg": {"value": 0.40, "source": "ESTIMATE per pod (side plate + track + rollers, no motors)"}
+  },
+
+  "rotors": {
+    "x_offset_m": 0.13,
+    "height_on_pod_m": 0.036,
+    "visual_scale": {"value": 1.37, "source": "Temporary: scales the CAD propeller mesh (~5.8 in) to 8 in until the CAD is fixed"},
+    "spin_direction": {"left_front": "ccw", "left_rear": "cw", "right_front": "cw", "right_rear": "ccw"},
+    "order": ["left_front", "left_rear", "right_front", "right_rear"]
+  },
+
+  "propulsion": {
+    "battery": {
+      "cells": {"value": 6, "source": "User, 2 Dec 2026"},
+      "nominal_cell_voltage_V": 3.7,
+      "model": {"value": "unknown", "source": "ESTIMATE - waiting for team"}
+    },
+    "motor": {
+      "name": "T-Motor VELOX V2812 925KV",
+      "kv_rpm_per_V": {"value": 925, "source": "Notion M4 Component Testing PDF"},
+      "mass_kg": {"value": 0.0786, "source": "T-Motor datasheet (78.6 g incl. cable)"},
+      "peak_current_A": {"value": 41.4, "source": "T-Motor datasheet"}
+    },
+    "propeller": {
+      "name": "Gemfan GF8040-3",
+      "diameter_m": {"value": 0.2032, "source": "8 in, Notion M4 Component Testing PDF"},
+      "pitch_m": {"value": 0.1016, "source": "4.0 in"},
+      "blades": 3,
+      "mass_kg": {"value": 0.008, "source": "ESTIMATE"}
+    },
+    "thrust_coefficient_Ct": {"value": 0.13, "source": "ESTIMATE typical 8x4 3-blade; replace after thrust test"},
+    "power_coefficient_Cp": {"value": 0.07, "source": "ESTIMATE typical 8x4 3-blade"},
+    "air_density_kg_m3": 1.225,
+    "loaded_speed_fraction": {"value": 0.83, "source": "ESTIMATE: full-throttle RPM / (KV x nominal voltage)"},
+    "time_constant_up_s": {"value": 0.05, "source": "ESTIMATE"},
+    "time_constant_down_s": {"value": 0.07, "source": "ESTIMATE"},
+    "rotor_drag_coefficient": 0.0001,
+    "rolling_moment_coefficient": 0.000001,
+    "visual_slowdown": 30
+  },
+
+  "esc_stack": {
+    "flight_controller": {"value": "SpeedyBee F7 V3 (STM32F722, BMI270, BMP280)", "source": "Notion M4 Component Testing PDF"},
+    "esc": {"value": "SpeedyBee BL32 50A 4-in-1, 3-6S", "source": "ASSUMED - standard F7 V3 stack ESC, confirm on the board"},
+    "firmware": {"value": "INAV (planned)", "source": "Team decision, 2 Dec 2026"}
+  },
+
+  "ground_drive": {
+    "wheel_radius_m": {"value": 0.09, "source": "ESTIMATE from CAD"},
+    "track_width_m": {"value": 0.45, "source": "ESTIMATE = 2 x pod offset"},
+    "wheel_x_m": 0.14,
+    "wheel_z_m": -0.028,
+    "wheel_width_m": 0.045,
+    "wheel_mass_kg": {"value": 0.06, "source": "ESTIMATE per hidden drive wheel"},
+    "friction_mu": 0.6,
+    "max_wheel_speed_rad_s": {"value": 10.0, "source": "ESTIMATE (gear ratio unknown)"},
+    "motor": {"name": "VGEBY 5010 360KV", "mass_kg": {"value": 0.085, "source": "ESTIMATE"}}
+  },
+
+  "transformation": {
+    "actuator": {
+      "name": "UYGALAXY 188N-100 linear actuator (x2)",
+      "stroke_m": {"value": 0.100, "source": "Notion M4 Component Testing PDF"},
+      "force_N": {"value": 188, "source": "Notion M4 Component Testing PDF"},
+      "speed_m_s": {"value": 0.010, "source": "ESTIMATE - not published; measure the time for a full stroke"},
+      "mass_kg": {"value": 0.142, "source": "Notion M4 Component Testing PDF"}
+    },
+    "tilt_angle_rad": 1.5707963267948966,
+    "lever_arm_m": {"value": 0.05, "source": "ESTIMATE - from the mechanism CAD"},
+    "servos": "REMOVED (user, 3 Dec 2026)"
+  },
+
+  "components": [
+    {"name": "battery_6s",        "link": "base_link", "mass_kg": 0.60,   "pos_m": [0.0, 0.0, -0.015], "size_m": [0.15, 0.045, 0.045], "source": "ESTIMATE - weigh the real 6S battery"},
+    {"name": "jetson_orin_nano",  "link": "base_link", "mass_kg": 0.174,  "pos_m": [-0.08, 0.0, 0.035], "size_m": [0.10, 0.079, 0.021], "source": "NVIDIA forum: Orin Nano devkit 0.174 kg"},
+    {"name": "speedybee_stack",   "link": "base_link", "mass_kg": 0.0299, "pos_m": [0.03, 0.0, 0.035], "size_m": [0.046, 0.04, 0.016], "source": "SpeedyBee F7 V3 stack manual (29.9 g)"},
+    {"name": "linear_actuator_L", "link": "base_link", "mass_kg": 0.142,  "pos_m": [0.0, 0.07, 0.0],  "size_m": [0.15, 0.03, 0.03], "source": "Notion M4 Component Testing PDF"},
+    {"name": "linear_actuator_R", "link": "base_link", "mass_kg": 0.142,  "pos_m": [0.0, -0.07, 0.0], "size_m": [0.15, 0.03, 0.03], "source": "Notion M4 Component Testing PDF"},
+    {"name": "electronics_misc",  "link": "base_link", "mass_kg": 0.12,   "pos_m": [0.08, 0.0, 0.0],  "size_m": [0.10, 0.10, 0.03], "source": "ESTIMATE (STM32, buck converters, L298N, receiver, wiring)"},
+    {"name": "realsense_d435i",   "link": "base_link", "mass_kg": 0.072,  "pos_m": [0.18, 0.0, 0.035], "size_m": [0.025, 0.09, 0.025], "source": "D435i datasheet (~72 g, 90x25x25 mm)"},
+    {"name": "rplidar_a1m8",      "link": "base_link", "mass_kg": 0.170,  "pos_m": [0.0, 0.0, 0.13],  "size_m": [0.097, 0.07, 0.055], "source": "Slamtec datasheet (170 g)"},
+        {"name": "ground_motor",      "link": "pod",       "mass_kg": 0.085,  "pos_m": [0.14, 0.0, 0.0],  "size_m": [0.05, 0.05, 0.03], "source": "ESTIMATE (VGEBY 5010 360KV)"},
+    {"name": "flight_motor_front","link": "pod",       "mass_kg": 0.0786, "pos_m": [0.13, 0.0, 0.02], "size_m": [0.033, 0.033, 0.039], "source": "T-Motor datasheet"},
+    {"name": "flight_motor_rear", "link": "pod",       "mass_kg": 0.0786, "pos_m": [-0.13, 0.0, 0.02], "size_m": [0.033, 0.033, 0.039], "source": "T-Motor datasheet"}
+  ],
+
+  "flight_controller": {
+    "_README": "INAV-like FC model (plugins/flight_controller). Gains pre-tuned on a math model, 3 Dec 2026. Angles in rad, rates in rad/s.",
+    "idle_speed_fraction": 0.10,
+    "max_angle_rad": 0.5236,
+    "max_rate_rad_s": 3.84,
+    "max_yaw_rate_rad_s": 1.571,
+    "max_climb_m_s": 2.0,
+    "k_angle": 4.0,
+    "kp_rp": 18.0, "ki_rp": 6.0, "kd_rp": 0.3, "i_rate_max": 0.5,
+    "kp_y": 8.0, "ki_y": 2.0,
+    "kp_z": 1.5, "kp_vz": 4.0, "ki_vz": 2.0, "i_vz_max": 2.0, "max_acc": 4.0, "zref_lead": 0.5,
+    "command_timeout_s": 0.5,
+    "min_tilt_to_arm_rad": 1.4
+  },
+  "inertial_override": {
+    "_help": "When SolidWorks Mass Properties arrive, put them here per link: {\"mass\": kg, \"com\": [x,y,z], \"inertia\": [ixx, iyy, izz, ixy, ixz, iyz]} (about the COM, link frame). null = compute from parts above.",
+    "base_link": null,
+    "left_pod": null,
+    "right_pod": null
+  },
+
+  "sensors": {
+    "lidar": {
+      "model": "Slamtec RPLIDAR A1M8",
+      "mount_m": [0.0, 0.0, 0.145],
+      "rate_hz": {"value": 5.5, "source": "Slamtec datasheet (typical)"},
+      "samples": {"value": 1450, "source": "Slamtec datasheet: 1450 points per scan at 5.5 Hz"},
+      "min_range_m": 0.15, "max_range_m": 12.0, "noise_std_m": 0.01
+    },
+    "depth_camera": {
+      "model": "Intel RealSense D435i (depth + color in one sensor)",
+      "mount_m": [0.195, 0.0, 0.035],
+      "width": 640, "height": 480, "rate_hz": 15,
+      "hfov_deg": {"value": 87, "source": "D435i datasheet depth FOV 87 x 58 (real RGB is 69 x 42)"},
+      "near_m": {"value": 0.28, "source": "D435i Min-Z ~28 cm"}, "far_m": 10.0
+    },
+    "camera_imu": {"model": "D435i BMI055", "rate_hz": 200, "gyro_noise": 0.003, "accel_noise": 0.03},
+    "fc_imu": {"model": "SpeedyBee F7 V3 BMI270", "mount_m": [0.03, 0.0, 0.035], "rate_hz": 250, "gyro_noise": 0.002, "accel_noise": 0.02},
+    "barometer": {"model": "SpeedyBee F7 V3 BMP280", "rate_hz": 50, "noise_pa": 3.0},
+    "optical_flow": {"enabled": false, "_note": "Not on the robot (user, 3 Dec 2026). Set true if the team adds one.", "model": "PLACEHOLDER flow camera (PMW3901-class)", "mount_m": [0.05, 0.0, -0.05], "width": 64, "height": 64, "rate_hz": 30, "hfov_deg": 42},
+    "rangefinder": {"enabled": false, "_note": "Not on the robot (user, 3 Dec 2026). Set true if the team adds one.", "model": "PLACEHOLDER downward ToF rangefinder", "mount_m": [0.05, 0.02, -0.05], "rate_hz": 50, "min_range_m": 0.05, "max_range_m": 8.0, "noise_std_m": 0.01}
+  }
+}
